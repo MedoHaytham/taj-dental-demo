@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
+import { PageShell } from "@/components/page-shell";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Contact } from "@/components/contact";
 import { Location } from "@/components/location";
-import { OpeningHours } from "@/components/opening-hours";
 import { clinic, ogImage } from "@/data/clinic";
 
 export const metadata: Metadata = {
   title: { absolute: `تواصل وحجز | ${clinic.name} في ${clinic.area}` },
-  description: `أرقام ${clinic.name} وواتساب الحجز والعنوان في ${clinic.area} ومواعيد العمل: ${clinic.phones[0].number}.`,
+  description: `أرقام ${clinic.name} وواتساب الحجز والعنوان والخريطة في ${clinic.area}: ${clinic.phones[0].number}.`,
   alternates: { canonical: "/contact" },
   openGraph: {
     images: [ogImage],
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <>
+    <PageShell active="contact">
       <Breadcrumbs items={[{ label: "تواصل" }]} />
 
       <div className="wrap pt-6 pb-12 md:pb-16">
@@ -32,11 +32,7 @@ export default function ContactPage() {
           <Contact />
           <Location />
         </div>
-
-        <div className="mt-12 border-t border-line pt-8">
-          <OpeningHours />
-        </div>
       </div>
-    </>
+    </PageShell>
   );
 }

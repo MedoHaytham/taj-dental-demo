@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageShell } from "@/components/page-shell";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { BookingButtons } from "@/components/booking-buttons";
 import { serviceIcons } from "@/components/icons";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <>
+    <PageShell active="services">
       <Breadcrumbs items={[{ label: "الخدمات" }]} />
 
       <div className="wrap pt-6 pb-12 md:pb-16">
@@ -53,6 +54,6 @@ export default function ServicesPage() {
           <BookingButtons />
         </div>
       </div>
-    </>
+    </PageShell>
   );
 }

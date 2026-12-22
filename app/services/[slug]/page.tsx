@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageShell } from "@/components/page-shell";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { BookingButtons } from "@/components/booking-buttons";
@@ -51,7 +52,7 @@ export default async function ServicePage({ params }: Params) {
   };
 
   return (
-    <>
+    <PageShell active="services">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
@@ -152,6 +153,6 @@ export default async function ServicePage({ params }: Params) {
           <OpeningHours />
         </div>
       </article>
-    </>
+    </PageShell>
   );
 }

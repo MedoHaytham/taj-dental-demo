@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageShell } from "@/components/page-shell";
 import { BookingButtons } from "@/components/booking-buttons";
 import { Hero } from "@/components/hero";
 import { OpeningHours } from "@/components/opening-hours";
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <>
+    <PageShell active="home">
       <Hero />
 
       <section id="services" aria-labelledby="services-title" className="border-y border-line bg-white py-12 md:py-16">
@@ -67,6 +68,6 @@ export default function HomePage() {
           </div>
         </div>
       </div>
-    </>
+    </PageShell>
   );
 }
