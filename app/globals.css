@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-sign: #12386b;
+  --color-ink: #0f1f36;
+  --color-porcelain: #eef3f7;
+  --color-gold: #ffd466;
+  --color-chat: #0c6b45;
+  --color-line: #c5d3e2;
+  --font-sans: var(--font-cairo), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--color-porcelain);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.8;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-sign);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 66rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .section-title {
+    color: var(--color-sign);
+    font-size: 1.625rem;
+    font-weight: 800;
+    line-height: 1.5;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    border: 2px solid transparent;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .btn-chat {
+    background: var(--color-chat);
+    color: #fff;
+  }
+
+  .btn-chat:hover {
+    background: #095536;
+  }
+
+  .btn-outline {
+    border-color: var(--color-sign);
+    background: #fff;
+    color: var(--color-sign);
+  }
+
+  .btn-outline:hover {
+    background: var(--color-porcelain);
+  }
+
+  .sign {
+    border-radius: 0.875rem;
+    background: var(--color-sign);
+    padding: 0.5rem;
+    color: #fff;
+    box-shadow: 0 6px 0 var(--color-ink);
+  }
+
+  .sign-frame {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid #fff;
+    border-radius: 0.5rem;
+    outline: 1px solid rgb(255 255 255 / 0.45);
+    outline-offset: -7px;
+    text-align: center;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold);
+  }
+}
+
