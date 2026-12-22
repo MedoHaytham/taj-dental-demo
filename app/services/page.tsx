@@ -3,13 +3,14 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { BookingButtons } from "@/components/booking-buttons";
 import { serviceIcons } from "@/components/icons";
-import { clinic } from "@/data/clinic";
+import { clinic, ogImage } from "@/data/clinic";
 
 export const metadata: Metadata = {
   title: { absolute: `خدمات أسنان في ${clinic.area}: تقويم، حشو، تبييض وتركيبات` },
-  description: `خدمات عيادة ${clinic.name} في ${clinic.area}: تقويم أسنان، حشو تجميلي، تركيبات زيركون، تبييض ليزر، تنظيف جير وتركيبات للأسنان المفقودة.`,
+  description: `خدمات ${clinic.name} في ${clinic.area}: تقويم أسنان، حشو تجميلي، تركيبات زيركون، تبييض ليزر، تنظيف جير وتركيبات للأسنان المفقودة.`,
   alternates: { canonical: "/services" },
   openGraph: {
+    images: [ogImage],
     title: `خدمات أسنان في ${clinic.area}`,
     description: "تقويم، حشو تجميلي، تركيبات زيركون، تبييض ليزر، تنظيف جير وتركيبات.",
     url: "/services",

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BookingButtons } from "@/components/booking-buttons";
 import { Hero } from "@/components/hero";
 import { OpeningHours } from "@/components/opening-hours";
-import { clinic, openDaysLabel } from "@/data/clinic";
+import { clinic, ogImage, openDaysLabel } from "@/data/clinic";
 import { serviceIcons } from "@/components/icons";
 
 export const metadata: Metadata = {
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   description: `دكتور أسنان في ${clinic.area}، ${clinic.city}: كشف، حشو، تقويم، تركيبات زيركون، تبييض ليزر وتنظيف جير مع ${clinic.doctor.name}. احجز على واتساب أو اتصل.`,
   alternates: { canonical: "/" },
   openGraph: {
+    images: [ogImage],
     title: `دكتور أسنان في ${clinic.area} | ${clinic.name}`,
     description: `${clinic.doctor.name} — ${clinic.doctor.title}. ${openDaysLabel(clinic)}.`,
     url: "/",

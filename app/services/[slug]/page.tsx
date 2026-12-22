@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { BookingButtons } from "@/components/booking-buttons";
 import { OpeningHours } from "@/components/opening-hours";
 import { serviceIcons } from "@/components/icons";
-import { clinic, getService, siteUrl } from "@/data/clinic";
+import { clinic, getService, ogImage, siteUrl } from "@/data/clinic";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description: service.metaDescription,
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
+      images: [ogImage],
       title: `${service.metaTitle} | ${clinic.name}`,
       description: service.metaDescription,
       url: `/services/${service.slug}`,

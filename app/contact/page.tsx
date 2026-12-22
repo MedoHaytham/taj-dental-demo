@@ -3,13 +3,14 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Contact } from "@/components/contact";
 import { Location } from "@/components/location";
 import { OpeningHours } from "@/components/opening-hours";
-import { clinic } from "@/data/clinic";
+import { clinic, ogImage } from "@/data/clinic";
 
 export const metadata: Metadata = {
   title: { absolute: `تواصل وحجز | ${clinic.name} في ${clinic.area}` },
   description: `أرقام ${clinic.name} وواتساب الحجز والعنوان في ${clinic.area} ومواعيد العمل: ${clinic.phones[0].number}.`,
   alternates: { canonical: "/contact" },
   openGraph: {
+    images: [ogImage],
     title: `تواصل وحجز | ${clinic.name}`,
     description: `${clinic.phones[0].number} — ${clinic.address.street}، ${clinic.address.area}.`,
     url: "/contact",

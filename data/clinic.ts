@@ -247,6 +247,14 @@ export const clinic: Clinic = {
   ],
 };
 
+/** صورة المشاركة الموحّدة لكل الصفحات (1200×630) */
+export const ogImage = {
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  alt: clinic.name,
+};
+
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 
 export const whatsappHref = (c: Clinic = clinic) =>
