@@ -28,7 +28,7 @@ export default function ContactPage() {
           اتصل بينا أو ابعتلنا على واتساب، والعيادة في {clinic.area}، {clinic.city}.
         </p>
 
-        <div className="mt-8 grid gap-10 md:grid-cols-2">
+        <div className="mt-8 grid gap-10 md:grid-cols-2 md:items-start">
           <Contact />
           <Location />
         </div>
