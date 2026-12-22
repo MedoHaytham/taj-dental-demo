@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { clinic, siteUrl } from "@/data/clinic";
 
+/** ملف ثابت، لازم force-static مع output: export */
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
