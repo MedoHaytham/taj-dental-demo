@@ -30,7 +30,13 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     images: ["/og.png"],
   },
-  robots: { index: true, follow: true },
+  // نسخة تجريبية: مش عايزينها تظهر في جوجل خالص، والرابط شغال لأي حد معاه.
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: { index: false, follow: false, noimageindex: true },
+  },
   alternates: { canonical: "/" },
 };
 
